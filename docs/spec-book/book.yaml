@@ -1,0 +1,8 @@
+# 規格書設定。格式說明見同資料夾的 README.md。
+id: qtranslate
+title: 桌面翻譯工具公司內部版（QTranslate）
+subtitle: 開源桌面翻譯工具 QTranslate 的 fork，在上游正式版補上中文輸入法修正，建置公司內部版
+owner: 資訊管理處
+openproject: qtranslate
+language: zh-Hant
+database: none
