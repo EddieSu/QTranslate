@@ -4,7 +4,7 @@
 
 **否決的做法**：直接拿官方 v1.5.0 包重打包（沒有輸入法修正，中文打字會壞回去）；留在 1.4.1-sheico.1（修不掉 OP 1511 的翻譯失敗）。
 
-**來源**：worklog 2026-W35「2026-08-29 · QTranslate · 中文輸入法組字被吃掉：定位到上游 race，patch + 回歸測試進 fork」與「2026-08-29 · QTranslate · 上游 PR 送出，內部包 1.4.1-sheico.1 上架共用資料夾」；worklog 2026-W44「2026-10-26 · QTranslate · OP 1511 翻譯失敗：上游 Google 外掛備用網址讀取缺陷，決定升級 1.5.0＋輸入法修正」；佈署指南第 7 節與第 8 節「更新提示」（`D:\tahua2025\eddiesu.tw\CODING\SHEICO\QTranslate\QTranslate-大量佈署指南.md`，不在這個 repo）；分支 `sheico/1.5.0-ime-fix`（commit 1db753d、8deea38）與 tag `v1.5.0-sheico.1`
+**來源**：worklog 2026-W35「2026-08-29 · QTranslate · 中文輸入法組字被吃掉：定位到上游 race，patch + 回歸測試進 fork」與「2026-08-29 · QTranslate · 上游 PR 送出，內部包 1.4.1-sheico.1 上架共用資料夾」；worklog 2026-W44「2026-10-26 · QTranslate · OP 1511 翻譯失敗：上游 Google 外掛備用網址讀取缺陷，決定升級 1.5.0＋輸入法修正」；佈署指南第 7 節與第 8 節「更新提示」（內部文件，不在這個 repo）；分支 `sheico/1.5.0-ime-fix`（commit 1db753d、8deea38）與 tag `v1.5.0-sheico.1`
 
 ---
 🤖 opus · effort: xhigh · 2026-11-04
