@@ -9,6 +9,61 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0-sheico.1] — 2026-10-26
+
+SHEICO internal build: upstream 1.5.0 (next section) plus one fix that upstream merged after the 1.5.0 release. Everything listed under 1.5.0 applies to this build as well.
+
+### Fixed
+- **Typing with a Bopomofo input method no longer leaves stray phonetic symbols behind.** Typing 測試 in the input pane could come out as ㄘㄜ測ㄕ測試: whenever the pane redrew itself in the middle of a composition, the half-typed symbols were stranded in the text for good. The same could happen with any input method that shows provisional text before committing it, such as kana, jamo or pinyin. While a word is still being composed, the pane now leaves the text alone and picks up again once it is committed, which also keeps half-typed symbols out of translation, spell checking and history. Leaving the pane in the middle of a composition discards the half-typed symbols instead of keeping them as text. Taken from upstream PR 333
+
+### Changed
+- **About shows `1.5.0-sheico.1`**, so the internal build can be told apart from the upstream release
+
+## [1.5.0] — 2026-09-29
+
+### Added
+- **System Services plugin.** Offline OCR, text-to-speech, and spell checking using each platform's own capabilities — no account, API key, or network access required. Windows and macOS ship fully self-contained; on Linux, OCR needs `tesseract`, TTS needs `espeak`/`espeak-ng`, and spell checking needs `enchant` or `hunspell` installed and on `PATH`
+- **Parallel translation comparison.** Configure a primary translator and one or more secondary translators as a translator set, and see every result side by side in the new Comparison layout — useful for catching an odd phrasing or checking one engine's output against another
+- **Hotkey presets.** Switch the whole hotkey scheme between **Legacy QTranslate** and **Modern** from one dropdown, or customize individual bindings freely — QTranslate tracks which preset (if any) your current bindings match and shows **Custom** the moment you diverge
+- **Keep the main window on top.** A small pin next to the Settings gear keeps QTranslate above other windows until you unpin it. It's a per-session choice, not a saved setting
+- Image Search shows which provider supplied the results in both the docked and floating views, and turns that into a provider picker as soon as a second Image Search plugin is installed, the same way Dictionary already did
+- **Indonesian**, contributed by [@Yoruxyv](https://github.com/Yoruxyv); **Ukrainian**, contributed by [@AOgit](https://github.com/AOgit) and [@kopejkin](https://github.com/kopejkin); **Traditional Chinese**, contributed by [@afunnyfrog](https://github.com/afunnyfrog); and **Korean**, translated by [@Apious](https://github.com/Apious) — bringing the interface to 18 bundled locale files
+
+### Changed
+- Project source code is now licensed under the Mozilla Public License 2.0. Earlier revisions remain under MIT, and release packages now carry the project and third-party licensing notices.
+- Salmon and Clean Sheet now ship as separate files in the `themes/` directory instead of being embedded in the application JAR. Existing saved selections for either theme continue to work.
+- **Global hotkeys now run on QInput**, a new low-level input backend, replacing the previous hook-based capture path. Existing hotkey bindings and the global/app-local distinction carry over unchanged
+- **Main window layouts simplified to three**: Classic, Side-by-side, and the new Comparison. The old Compact layout is gone — pick whichever of the three fits your screen. Choosing Comparison without two usable translators now tells you so directly, from the layout picker itself, instead of quietly greying out
+- **Translator configuration unified.** Services & Presets now configures one ordered translator set (primary plus secondaries) instead of a separate comparison-translator list
+- **Typography defaults modernized.** New installations default to Inter for the interface and editor font, with a platform-resolved fallback for scripts the interface font doesn't cover, replacing the previous Rubik/bundled-Arabic-font defaults. Existing configurations keep whatever font they already had
+- **Clean-install defaults are more deliberate per service role.** Translator and TTS stay on Google; Spell Checker and Dictionary now default to System Spell Checker and Wiktionary, since Google's versions of both depend on an unofficial, no-fallback endpoint that can be rate-limited independently of Translator's own; OCR now defaults to System OCR rather than a Google option that never actually registers without a Vision API key. Existing configurations are unaffected
+- **Dictionary auto-lookup is a checkbox plus a choice, not a three-way dropdown that hid "off" as one of its own values.** The floating popup's identical cryptic toggle is gone the same way
+- The enlarged view in Image Search is now a proper viewer: it loads the full-resolution picture instead of the grid thumbnail, shows the source and attribution, and lets you step through the other results
+- **The Classic service row no longer scrolls.** The active translator always stays visible, complete one-click buttons fill the available width, and any extra services collect under a single **More** menu, so there are no clipped buttons or scroll arrows. Keyboard access, right-to-left layout and display scaling are preserved
+- Settings spacing now scales correctly with the display's zoom level while keeping the compact desktop layout, instead of staying fixed at 125%/150%/200%
+- **Release packaging hardened.** The portable build now enforces a maximum bytecode version so it stays runnable on the oldest supported Java runtime, and every release artifact — checksums, metadata, plugin inventory, bundled native helpers — is verified before publishing
+- The updater now compares versions using full SemVer precedence instead of ignoring prerelease suffixes, so a stable release and a same-numbered prerelease (e.g. `1.5.0` vs `1.5.0-rc.1`) are ordered correctly
+
+### Fixed
+- Application startup and shutdown hardened against partial-initialization failures
+- Windows "launch on startup" now registers correctly and starts hidden in the tray
+- **Escape** reliably hides output panes and the main window again, and focus returns to the right place afterward
+- The floating selection button now scales correctly with per-monitor DPI in multi-monitor setups
+- The clipboard is preserved during selection capture instead of being left in an intermediate state
+- Google services automatically bypass the unofficial endpoint when it's unhealthy, instead of failing outright
+- Dangling localization references were repaired, and multiline locale values are now rejected during loading instead of corrupting adjacent keys
+- Draft settings changes are preserved until you click Apply, instead of being lost if you switch pages first
+- The Modern hotkey preset no longer binds Show Dictionary and Translate Document to the same shortcut
+- A fresh install now picks up your system's language automatically, the same way it did before an unrelated fix accidentally pinned it to English
+- Quick Translate's theme refresh now goes through the same shared mechanism as Quick Dictionary and Image Search, instead of a separate copy of it
+
+## [1.4.1-sheico.1] — 2026-08-29
+
+SHEICO internal build: upstream 1.4.1 (next section) plus one fix, also offered upstream as PR 234.
+
+### Fixed
+- **Typing with a Bopomofo input method no longer leaves stray phonetic symbols behind.** Typing 測試 in the input pane could come out as ㄘㄜ測ㄕ測試: whenever the pane redrew itself in the middle of a composition, the half-typed symbols were stranded in the text for good. The same could happen with any input method that shows provisional text before committing it, such as kana, jamo or pinyin. While a word is still being composed, the pane now leaves the text alone and picks up again once it is committed, which also keeps half-typed symbols out of translation, spell checking and history
+
 ## [1.4.1] — 2026-08-18
 
 ### Fixed
@@ -272,6 +327,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ---
 
 [Unreleased]: https://github.com/ahatem/QTranslate/compare/v1.4.1...HEAD
+[1.5.0-sheico.1]: https://github.com/EddieSu/QTranslate/compare/v1.4.1-sheico.1...v1.5.0-sheico.1
+[1.5.0]: https://github.com/ahatem/QTranslate/compare/v1.4.1...v1.5.0
+[1.4.1-sheico.1]: https://github.com/EddieSu/QTranslate/compare/v1.4.1...v1.4.1-sheico.1
 [1.4.1]: https://github.com/ahatem/QTranslate/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ahatem/QTranslate/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ahatem/QTranslate/compare/v1.2.1...v1.3.0
@@ -279,3 +337,6 @@ Versions follow [Semantic Versioning](https://semver.org/).
 [1.2.0]: https://github.com/ahatem/QTranslate/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ahatem/QTranslate/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ahatem/QTranslate/releases/tag/v1.0.0
+
+---
+🤖 claude-opus-5-5 · effort: xhigh · 2026-12-10
