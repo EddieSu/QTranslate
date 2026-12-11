@@ -7,6 +7,7 @@ import com.github.ahatem.qtranslate.core.shared.AppConstants
 import com.github.michaelbull.result.Err
 import com.github.michaelbull.result.Ok
 import com.github.michaelbull.result.Result
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
@@ -175,6 +176,9 @@ class SettingsRepository(
             configuration.first().also {
                 logger.info("Initial configuration loaded successfully")
             }
+        } catch (e: CancellationException) {
+            // The caller gave up waiting, which it reports itself; not a failure to read.
+            throw e
         } catch (e: Exception) {
             logger.error("Failed to load initial configuration, using default", e)
             Configuration.DEFAULT
