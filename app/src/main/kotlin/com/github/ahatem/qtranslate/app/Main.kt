@@ -14,7 +14,6 @@ import com.github.michaelbull.result.fold
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
@@ -108,15 +107,23 @@ fun main(args: Array<String>) = runBlocking {
     val settingsRepo = SettingsRepository(appData, json, logFactory.getLogger("SettingsRepository"))
 
     var configLoadTimedOut = false
-    val initialConfig = withTimeoutOrNull(AppConstants.CONFIG_LOAD_TIMEOUT_MS) {
+    val configLoadStart = System.nanoTime()
+    val initialConfig = awaitWhileProgressing(
+        stallTimeoutMs = AppConstants.CONFIG_LOAD_TIMEOUT_MS,
+        limitMs        = AppConstants.CONFIG_LOAD_LIMIT_MS
+    ) {
         settingsRepo.loadInitialConfiguration()
     } ?: run {
-        logger.warn("Configuration load timed out after ${AppConstants.CONFIG_LOAD_TIMEOUT_MS}ms — using defaults")
+        logger.warn(
+            "Configuration load stalled (no progress for ${AppConstants.CONFIG_LOAD_TIMEOUT_MS}ms, " +
+                "or over ${AppConstants.CONFIG_LOAD_LIMIT_MS}ms in all) — using defaults"
+        )
         configLoadTimedOut = true
         Configuration.DEFAULT
     }
+    val configLoadMs = (System.nanoTime() - configLoadStart) / 1_000_000
 
-    logger.info("Configuration loaded: theme=${initialConfig.themeId}, scale=${initialConfig.uiScale}")
+    logger.info("Configuration loaded in ${configLoadMs}ms: theme=${initialConfig.themeId}, scale=${initialConfig.uiScale}")
 
     val deps = buildDependencies(
         appData          = appData,
