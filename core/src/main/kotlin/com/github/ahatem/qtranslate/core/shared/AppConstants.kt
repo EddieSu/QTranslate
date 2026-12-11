@@ -31,8 +31,15 @@ object AppConstants {
     /** Debounce delay for spell checking. */
     const val SPELL_CHECK_DEBOUNCE_MS = 750L
 
-    /** Timeout for loading initial configuration on app startup. */
+    /**
+     * How long the startup settings read may go without progress before the app gives up on it and
+     * starts with defaults. Not a limit on the read as a whole, which on a busy machine is slow
+     * without being stuck; see [CONFIG_LOAD_LIMIT_MS].
+     */
     const val CONFIG_LOAD_TIMEOUT_MS = 5000L
+
+    /** The most the startup settings read may take in all, even while it is still progressing. */
+    const val CONFIG_LOAD_LIMIT_MS = 60_000L
 
     /** Timeout for translation operations. */
     const val TRANSLATION_TIMEOUT_MS = 30_000L
