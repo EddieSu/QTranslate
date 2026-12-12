@@ -9,6 +9,29 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0-sheico.3] — 2026-12-11
+
+SHEICO internal build: 1.5.0-sheico.2 plus fixes for two problems that upstream 1.5.0 already had.
+
+### Fixed
+- **Two people signed in to the same computer can each run their own QTranslate.** The check for "QTranslate is already running" used a fixed local network port, and a port belongs to the whole computer, so whoever started QTranslate second was turned away and their launch raised the first person's window in a session they cannot see. Each person now has a lock file of their own in `%LOCALAPPDATA%\QTranslate`, and starting QTranslate a second time still brings your own window forward
+- **Your settings are no longer replaced by the defaults when the computer is busy at start-up.** The first settings read was given a flat five seconds. At sign-in, or right after an installation while the virus scanner reads the new files, it could take longer only because the computer was busy, and QTranslate then started with default settings and warned "Settings took too long to load". It now keeps waiting as long as loading is still making progress, and gives up only after five seconds without progress or sixty seconds in all
+
+### Changed
+- **About shows `1.5.0-sheico.3`**
+
+## [1.5.0-sheico.2] — 2026-12-10
+
+SHEICO internal build: 1.5.0-sheico.1 plus two upstream fixes for where QTranslate keeps its data, so that one installation in `Program Files` can serve everyone on a computer with separate settings.
+
+### Changed
+- **An installed QTranslate always keeps each person's settings and history in their own `%APPDATA%`.** Before, QTranslate chose the location by testing whether its own folder was writable, so the same installation stored data beside itself when started as administrator and in `%APPDATA%` otherwise. A portable copy is now marked by a `portable.flag` file beside the launcher; anything else counts as an installation. If the chosen location cannot be written, QTranslate names the folder and stops, instead of quietly saving somewhere else. Taken from upstream PR 335
+- **The company software catalog now installs QTranslate once per computer** in `Program Files`, instead of one copy per person. The old per-person copy is removed the next time each person signs in, after their settings are moved over (ADR-0002)
+- **About shows `1.5.0-sheico.2`**
+
+### Fixed
+- **A portable copy placed in a protected folder such as `Program Files` now reports that it cannot save**, instead of starting normally and losing every change. Taken from upstream PR 476
+
 ## [1.5.0-sheico.1] — 2026-10-26
 
 SHEICO internal build: upstream 1.5.0 (next section) plus one fix that upstream merged after the 1.5.0 release. Everything listed under 1.5.0 applies to this build as well.
@@ -339,4 +362,4 @@ SHEICO internal build: upstream 1.4.1 (next section) plus one fix, also offered 
 [1.0.0]: https://github.com/ahatem/QTranslate/releases/tag/v1.0.0
 
 ---
-🤖 claude-opus-5-5 · effort: xhigh · 2026-12-10
+🤖 claude-opus-5-5 · effort: xhigh · 2026-12-12

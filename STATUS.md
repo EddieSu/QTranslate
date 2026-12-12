@@ -6,7 +6,7 @@
 
 ## 線上
 - 不是線上服務，是 Kotlin 寫的桌面翻譯工具：在任何程式選取文字按 `Ctrl+Q` 就跳出翻譯，翻譯引擎、OCR、語音都做成外掛（plugin）。
-- 版本：最新 tag v1.5.0-sheico.3（`c6459a74`，PR 11 在 2026-12-11 合併進 `sheico/1.5.0-ime-fix`；同樣的修正以 PR 10 合併進 `develop`），Release 2026-12-11 建好；上一版 v1.5.0-sheico.2（`bb0f2bce`，2026-12-11）。CHANGELOG 最上面只寫到 1.4.1（2026-08-18）。
+- 版本：最新 tag v1.5.0-sheico.3（`c6459a74`，PR 11 在 2026-12-11 合併進 `sheico/1.5.0-ime-fix`；同樣的修正以 PR 10 合併進 `develop`），Release 2026-12-11 建好；上一版 v1.5.0-sheico.2（`bb0f2bce`，2026-12-11）。公司版的版本紀錄寫在 `develop` 的 CHANGELOG，已補到 1.5.0-sheico.3（2026-12-12）；建版本用的 `sheico/1.5.0-ime-fix` 分支沿用上游的 CHANGELOG，只寫到 1.5.0。
 - README 的下載連結指向上游 `ahatem/QTranslate` 的 Releases。公司版是在這個 fork 推 tag 後由 GitHub Actions 建出 Windows 套件、發在 fork 的 GitHub Release；再依公司政策拿掉會把文字送到外部的外掛，重新打包成內部包。1.5.0-sheico.1 由現場用佈署工具替每人各裝一份（ADR-0001）；1.5.0-sheico.2 起改由公司軟體目錄以 SYSTEM 裝到 `Program Files` 給整台電腦用，舊的每人一份會在同仁下次登入時搬走設定後移除（ADR-0002）。
 - 軟體目錄：2026-12-11 上架正式目錄，同仁可以在軟體中心自己安裝。上架前已在測試目錄驗過安裝、移除，以及一般帳號登入後的設定搬移與啟動。同一天換成 v1.5.0-sheico.3：先在測試目錄驗過經背景服務移除、從 sheico.2 更新（同仁開著舊版），以及更新後兩個帳號同時登入各開一份；已裝 sheico.2 的同仁會在軟體中心看到「更新」。
 
@@ -28,4 +28,4 @@
 - OP 1740（New）：處理 fork 的 develop 跟上游分岔；它帶著舊版輸入法修正，又要收中文文件，之後同步或回送上游會衝突。
 
 ---
-🤖 claude-opus-5-5 · effort: xhigh · 2026-12-11
+🤖 claude-opus-5-5 · effort: xhigh · 2026-12-12
